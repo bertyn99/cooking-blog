@@ -49,6 +49,74 @@ const listRedirects: Record<string, NitroRouteConfig> = {
     redirect: { to: '/blog/cuisine-sante/tous-savoir-sur-le-coriandre', statusCode: 301 },
   },
 
+  // Renamed / never-published recipe slugs still cited by GSC. Each target is
+  // the live page that now holds that recipe. @see YGG-81
+  '/recette/pastilla-au-poulet': {
+    redirect: { to: '/recette/pastilla', statusCode: 301 },
+  },
+  '/recette/brochettes-de-crevettes-marinees': {
+    redirect: { to: '/recette/brochettes-de-fruits-de-mer-marines', statusCode: 301 },
+  },
+  '/recette/buche-au-chocolat': {
+    redirect: { to: '/blog/gastronomie-culture/buche-de-noel-histoire-dessert', statusCode: 301 },
+  },
+  '/recette/sauce-teriyaki': {
+    redirect: { to: '/recette/poulet-yakitori', statusCode: 301 },
+  },
+
+  // Wrong category prefix, same article.
+  '/blog/gastronomie-culture/le-masala-l-epice-indienne-emblematique': {
+    redirect: { to: '/blog/cuisine-sante/le-masala-l-epice-indienne-emblematique', statusCode: 301 },
+  },
+
+  // Moroccan apéritif recipe slugs Google still crawls: the full recipes live
+  // inside the apéritif marocain article (one section per bouchée).
+  '/recette/briouates-aux-legumes': {
+    redirect: {
+      to: '/blog/inspiration-culinaire/10-delicieuses-recettes-de-plat-aperitif-marocain-pour-l-ete',
+      statusCode: 301,
+    },
+  },
+  '/recette/kefta-de-boeuf-aux-herbes': {
+    redirect: {
+      to: '/blog/inspiration-culinaire/10-delicieuses-recettes-de-plat-aperitif-marocain-pour-l-ete',
+      statusCode: 301,
+    },
+  },
+  '/recette/zaalouk-daubergines': {
+    redirect: {
+      to: '/blog/inspiration-culinaire/10-delicieuses-recettes-de-plat-aperitif-marocain-pour-l-ete',
+      statusCode: 301,
+    },
+  },
+  '/recette/batbout-farci': {
+    redirect: {
+      to: '/blog/inspiration-culinaire/10-delicieuses-recettes-de-plat-aperitif-marocain-pour-l-ete',
+      statusCode: 301,
+    },
+  },
+  '/recette/tajine-de-legumes': {
+    redirect: {
+      to: '/blog/inspiration-culinaire/10-delicieuses-recettes-de-plat-aperitif-marocain-pour-l-ete',
+      statusCode: 301,
+    },
+  },
+  '/recette/salade-de-poivrons-grilles-a-la-marocaine': {
+    redirect: {
+      to: '/blog/inspiration-culinaire/10-delicieuses-recettes-de-plat-aperitif-marocain-pour-l-ete',
+      statusCode: 301,
+    },
+  },
+  '/recette/la-tortilla-espanole': {
+    redirect: {
+      to: '/blog/inspiration-culinaire/10-delicieuses-recettes-de-plat-aperitif-espagnol-pour-l-ete',
+      statusCode: 301,
+    },
+  },
+  '/blog/10-delicieuses-recettes-d-aperitif-tunisien-pour-l-ete': {
+    redirect: { to: '/recette/aperitif', statusCode: 301 },
+  },
+
   // Flat legacy recipe/article paths.
   '/jus-de-bissap': {
     redirect: { to: '/recette/jus-de-bissap', statusCode: 301 },
