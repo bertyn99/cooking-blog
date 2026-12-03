@@ -69,6 +69,20 @@ const listRedirects: Record<string, NitroRouteConfig> = {
     redirect: { to: '/blog/cuisine-sante/le-masala-l-epice-indienne-emblematique', statusCode: 301 },
   },
 
+  // Legacy technique/article slugs whose topic now lives on an existing page.
+  '/blog/cuisine-et-sante/introduction-lactofermentation': {
+    redirect: { to: '/recette/pickles-et-legumes-fermentes', statusCode: 301 },
+  },
+  '/blog/astuces-de-cuisine/techniques-salage-saumure': {
+    redirect: { to: '/techniques-culinaires/conservation-aliments', statusCode: 301 },
+  },
+  '/blog/astuces-de-cuisine/guide-conserves-maison': {
+    redirect: { to: '/techniques-culinaires/conservation-aliments', statusCode: 301 },
+  },
+  '/blog/astuces-de-cuisine/comment-ciseler-un-oignon': {
+    redirect: { to: '/techniques-culinaires/preparation-des-ingredients', statusCode: 301 },
+  },
+
   // Moroccan apéritif recipe slugs Google still crawls: the full recipes live
   // inside the apéritif marocain article (one section per bouchée).
   '/recette/briouates-aux-legumes': {
