@@ -141,6 +141,9 @@ de #8 (des bouchées sans page).
 | 2026-11-24 | #16 | 4,7 (7j) | 5 | 50 | **aucune** (règle « gagné = on ne touche pas ») | Position tenue en top 5, impressions divisées par 2 : requêtes « apéritif belge pour l'été », saisonnalité, pas une régression. |
 | 2026-11-24 | #34 | 7,8 (7j) | 1 | 27 | — | Stable après la v2. Dernier crawl Google = 28 juillet : la v2 du 20/11 n'est pas encore recrawée. |
 | 2026-11-24 | hub | — | 0 | 0 | **Retour satellites → hub ajouté sur #7 italien, #6 français, #4 sud-africain, #1 espagnol** (4/8 ; #8 et #34 y étaient déjà, #53 est en draft) + **premier lien de navigation** en fin de `/recette/recettes-du-monde` (#1) | Cause du 0 enfin nommée : l'index Google répond **« Excluded by noindex tag »**, crawl du **12/11**, donc *avant* le dé-noindex du 14/11, et `sitemaps: []`. Le sitemap corrigé date du 20/11 : il faut un re-crawl. |
+| 2026-12-04 | #8 | 9,1 (7j) | 3 | 99 | J21 limite (voir journal Blitz 1). **Dernier crawl Google = 30/05** — re-demande d'indexation passée (compte propriétaire, navigateur). | CTR 3,0 % sur 7 j : le nouveau snippet commence à convertir sur le petit échantillon. |
+| 2026-12-04 | #34 | **8,2 (7j)** | 1 | 31 | **Dernier crawl Google = 28/07** — la v2 du 20/11 jamais relue. Re-demande d'indexation passée. | Objectif 15 déc ≤ 11 déjà atteint (8,2) avant même que Google ne relise la v2. |
+| 2026-12-04 | hub | — | 0 | 0 | Toujours « Excluded by noindex » (crawl du 12/11, avant le dé-noindex), `sitemaps: []`. **Indexation demandée depuis le compte propriétaire** — la demande bloquée du 24/11 est faite. | Le vrai départ du hub : le re-crawl qui suit cette demande. |
 
 ### Diagnostic indexation du 24/11 (à ne pas relire de travers)
 
