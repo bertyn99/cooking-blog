@@ -79,7 +79,7 @@ const searchWithFilter = async () => {
     aria-labelledby="products-heading"
     class="mx-auto max-w-7xl px-4 sm:px-6"
   >
-    <div class="pb-24 pt-2 grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-4">
+    <div class="pb-8 pt-2 grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-4">
       <Filter
         :categories="formatCategories ?? []"
         :searchValue="search"
