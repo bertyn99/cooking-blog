@@ -72,14 +72,14 @@ const searchWithFilter = async () => {
       { name: 'Blog', item: '/blog' },
     ]"
   />
-  <div class="py-28 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+  <div class="pt-28 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <h1 class="text-4xl font-bold tracking-tight">Blog</h1>
   </div>
   <section
     aria-labelledby="products-heading"
     class="mx-auto max-w-7xl px-4 sm:px-6"
   >
-    <div class="pb-24 pt-6 grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-4">
+    <div class="pb-24 pt-2 grid grid-cols-1 gap-x-8 gap-y-10 lg:grid-cols-4">
       <Filter
         :categories="formatCategories ?? []"
         :searchValue="search"

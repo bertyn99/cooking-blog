@@ -88,3 +88,12 @@ h3 {
   display: none;
 }
 
+/* Current AdSense builds do not always set `data-ad-status`: a request that
+   ends without a creative keeps `data-adsbygoogle-status="done"` and enqueues
+   nothing inside the <ins>. Collapse those too, otherwise the reserved 250px
+   reads as an empty recipe card. `:has` is live, so the block returns as soon
+   as a creative is injected. */
+.ad-slot:has(ins.adsbygoogle[data-adsbygoogle-status="done"]):not(:has(ins *)) {
+  display: none;
+}
+

@@ -2,6 +2,9 @@
 type FormattedCategory = { name: string; id: number };
 
 const showMoreCategories = ref(false);
+// Below lg the panel stacks above the cards, so the categories + apply button
+// start collapsed; the search field stays visible.
+const filtersOpen = ref(false);
 
 const { categories, selected, searchValue } = defineProps<{
   categories: FormattedCategory[];
@@ -86,66 +89,78 @@ const onFilter = () => {
         />
       </div>
     </div>
-    <div class="mx-0 mt-0 mb-8 align-baseline border-0">
-      <div class="m-0 align-baseline border-0" data-type="category">
-        <h5
-          class="mx-0 mt-0 mb-4 font-serif text-lg font-normal text-black align-baseline break-words border-0"
-        >
-          Filtrer par categories
-        </h5>
-        <div
-          id="showmore-1"
-          data-showmore=""
-          style="max-width: 768px"
-          class="max-w-screen-md align-baseline border-0"
-        >
+    <UButton
+      class="mb-4 w-full justify-between rounded-none uppercase tracking-widest lg:hidden"
+      color="neutral"
+      variant="outline"
+      :trailing-icon="filtersOpen ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'"
+      :aria-expanded="filtersOpen"
+      aria-controls="filter-options"
+      label="Filtrer par catégories"
+      @click="filtersOpen = !filtersOpen"
+    />
+    <div id="filter-options" :class="filtersOpen ? '' : 'hidden lg:block'">
+      <div class="mx-0 mt-0 mb-8 align-baseline border-0">
+        <div class="m-0 align-baseline border-0" data-type="category">
+          <h5
+            class="mx-0 mt-0 mb-4 hidden font-serif text-lg font-normal text-black align-baseline break-words border-0 lg:block"
+          >
+            Filtrer par categories
+          </h5>
           <div
-            class="overflow-hidden align-baseline border-0"
-            :class="showMoreCategories ? '' : 'max-h-[156px]'"
-            data-count="15"
-            data-count-limit="6"
-            data-show-more-text="Show more (15)"
-            data-show-less-text="Show less"
+            id="showmore-1"
+            data-showmore=""
+            style="max-width: 768px"
+            class="max-w-screen-md align-baseline border-0"
           >
             <div
-              class="flex items-center align-baseline border-0"
-              v-for="category in categories"
-              :key="category?.id"
+              class="overflow-hidden align-baseline border-0"
+              :class="showMoreCategories ? '' : 'max-h-[156px]'"
+              data-count="15"
+              data-count-limit="6"
+              data-show-more-text="Show more (15)"
+              data-show-less-text="Show less"
             >
-              <BaseInputCheckbox
-                :fieldId="category?.name"
-                :checked="selected.includes(category?.name)"
-                @update:checked="check(category?.name, $event)"
-                :label="category?.name"
-              />
+              <div
+                class="flex items-center align-baseline border-0"
+                v-for="category in categories"
+                :key="category?.id"
+              >
+                <BaseInputCheckbox
+                  :fieldId="category?.name"
+                  :checked="selected.includes(category?.name)"
+                  @update:checked="check(category?.name, $event)"
+                  :label="category?.name"
+                />
+              </div>
             </div>
-          </div>
-          <div
-            id="showmore-button-1"
-            class="p-0 m-1 font-sans text-xs font-semibold tracking-widest text-black uppercase align-baseline border-0 cursor-pointer"
-            v-if="categories.length > 6"
-            @click="showMoreCategories = !showMoreCategories"
-          >
-            Show more
+            <div
+              id="showmore-button-1"
+              class="p-0 m-1 font-sans text-xs font-semibold tracking-widest text-black uppercase align-baseline border-0 cursor-pointer"
+              v-if="categories.length > 6"
+              @click="showMoreCategories = !showMoreCategories"
+            >
+              Show more
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="p-0 mx-0 mt-0 mb-8 align-baseline border-0">
-      <button
-        class="inline-block relative py-3 px-10 m-0 w-auto font-sans text-xs font-semibold leading-8 text-white uppercase align-middle bg-black rounded-none border border-transparent border-solid cursor-pointer hover:bg-zinc-800 hover:text-white"
-        style="
-          transition: color 0.2s ease-out 0s, background-color 0.2s ease-out 0s,
-            border-color 0.2s ease-out 0s;
-          box-shadow: none;
-        "
-        @click="onFilter"
-      >
-        <span class="uppercase align-baseline border-0 tracking-[1.8px]"
-          >Filtrer le Resultats</span
+      <div class="p-0 mx-0 mt-0 mb-8 align-baseline border-0">
+        <button
+          class="inline-block relative py-3 px-10 m-0 w-auto font-sans text-xs font-semibold leading-8 text-white uppercase align-middle bg-black rounded-none border border-transparent border-solid cursor-pointer hover:bg-zinc-800 hover:text-white"
+          style="
+            transition: color 0.2s ease-out 0s, background-color 0.2s ease-out 0s,
+              border-color 0.2s ease-out 0s;
+            box-shadow: none;
+          "
+          @click="onFilter"
         >
-      </button>
+          <span class="uppercase align-baseline border-0 tracking-[1.8px]"
+            >Filtrer le Resultats</span
+          >
+        </button>
+      </div>
     </div>
   </div>
 </template>
