@@ -88,7 +88,7 @@ const searchWithFilter = async () => {
         @filter="searchWithFilter"
       />
       <div class="lg:col-span-3">
-        <ArticleList :articles="articles?.data ?? []" :feed-after="2" />
+        <ArticleList :articles="articles?.data ?? []" :feed-every="3" />
         <BasePagination
           :totalPage="pageCount"
           :currentPage="currentPage"

@@ -80,3 +80,11 @@ h3 {
   @apply overflow-x-auto bg-neutral-100 p-4 text-xs text-neutral-700;
 }
 
+/* AdSense marks a slot `data-ad-status="unfilled"` when no ad came back
+   (not yet approved, ad blocker, no fill). Collapse the whole block so the
+   reserved height does not leave a blank hole in the recipe grid or the
+   article list now that units repeat through the page. */
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}
+

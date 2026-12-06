@@ -1,13 +1,20 @@
 <script lang="ts" setup>
 import type { Recipe } from "~/types/strapiMeta";
 
-const { list, showDetails, full, feedAfter } = defineProps<{
+const { list, showDetails, full, feedEvery } = defineProps<{
   list: Recipe[];
   showDetails?: boolean;
   full?: boolean;
-  /** 0-based card index after which to insert the in-feed unit. */
-  feedAfter?: number;
+  /** Insert one in-feed unit after every N cards. 0/undefined = no ad. */
+  feedEvery?: number;
 }>();
+
+// Trailing ads are skipped: an ad after the last card sits below the list with
+// nothing to break up, which reads as a stray band before the pagination.
+function showFeed(index: number) {
+  if (!feedEvery || feedEvery < 1) return false;
+  return (index + 1) % feedEvery === 0 && index + 1 < list.length;
+}
 </script>
 
 <template>
@@ -22,7 +29,7 @@ const { list, showDetails, full, feedAfter } = defineProps<{
       <template v-for="(recipe, index) in list" :key="recipe?.id || recipe?.title">
         <RecipeCard :recipe="recipe" :details="showDetails" />
         <AdsFeed
-          v-if="feedAfter !== undefined && index === feedAfter && list.length > feedAfter"
+          v-if="showFeed(index)"
           placement="feedRecipes"
           dense
         />
