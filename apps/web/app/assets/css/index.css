@@ -80,3 +80,38 @@ h3 {
   @apply overflow-x-auto bg-neutral-100 p-4 text-xs text-neutral-700;
 }
 
+/* AdSense marks a slot `data-ad-status="unfilled"` when no ad came back
+   (not yet approved, ad blocker, no fill). Collapse the whole block so the
+   reserved height does not leave a blank hole in the recipe grid or the
+   article list now that units repeat through the page. */
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}
+
+/* Current AdSense builds do not always set `data-ad-status`: a request that
+   ends without a creative keeps `data-adsbygoogle-status="done"` and enqueues
+   nothing inside the <ins>. Collapse those too, otherwise the reserved 250px
+   reads as an empty recipe card. `:has` is live, so the block returns as soon
+   as a creative is injected. */
+.ad-slot:has(ins.adsbygoogle[data-adsbygoogle-status="done"]):not(:has(ins *)) {
+  display: none;
+}
+
+/*
+ * Filter disclosure (components/Filter.vue).
+ *
+ * Below lg the categories + apply button live in a UCollapsible closed by
+ * default. On desktop the panel must be open without depending on JS, so the
+ * media query below force-renders the content: `hidden="until-found"` hides
+ * through `content-visibility`, not display, so an author rule overrides it.
+ * This also keeps the desktop panel visible regardless of the JS state.
+ */
+@media (min-width: 64rem) {
+  .filter-collapsible [data-slot="content"] {
+    display: block !important;
+    content-visibility: visible !important;
+    height: auto !important;
+  }
+}
+
+

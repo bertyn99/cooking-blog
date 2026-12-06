@@ -20,11 +20,15 @@ const layoutKey = computed(() => {
   const raw = config.adsenseLayoutKeys?.[props.placement];
   return raw ? String(raw) : "";
 });
+// In-feed units are `fluid` and require the layout key AdSense generates with
+// the unit. A plain responsive Display unit has no layout key, so fall back to
+// `auto` instead of rendering nothing — one ad unit then serves the slot either
+// way instead of silently disappearing when the key is missing.
+const isInFeed = computed(() => Boolean(layoutKey.value));
 const enabled = computed(
   () =>
     Boolean(config.adsenseClient)
     && Boolean(slotId.value)
-    && Boolean(layoutKey.value)
     && consented.value,
 );
 
@@ -70,11 +74,12 @@ watch(enabled, (ready) => {
     <ins
       ref="ins"
       class="adsbygoogle block w-full"
-      style="display: block"
+      :style="dense ? 'display: block; min-height: 250px' : 'display: block'"
       :data-ad-client="String(config.adsenseClient)"
       :data-ad-slot="slotId"
-      data-ad-format="fluid"
-      :data-ad-layout-key="layoutKey"
+      :data-ad-format="isInFeed ? 'fluid' : 'auto'"
+      :data-ad-layout-key="isInFeed ? layoutKey : undefined"
+      :data-full-width-responsive="isInFeed ? undefined : 'true'"
     />
   </aside>
 </template>

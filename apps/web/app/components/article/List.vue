@@ -1,11 +1,18 @@
 <script lang="ts" setup>
 import type { Article } from "~/types/strapiMeta";
 
-const { articles, feedAfter } = defineProps<{
+const { articles, feedEvery } = defineProps<{
   articles: Article[];
-  /** 0-based card index after which to insert the in-feed unit. */
-  feedAfter?: number;
+  /** Insert one in-feed unit after every N posts. 0/undefined = no ad. */
+  feedEvery?: number;
 }>();
+
+// Trailing ads are skipped: an ad after the last post sits below the list with
+// nothing to break up, which reads as a stray band before the pagination.
+function showFeed(index: number) {
+  if (!feedEvery || feedEvery < 1) return false;
+  return (index + 1) % feedEvery === 0 && index + 1 < articles.length;
+}
 </script>
 
 <template>
@@ -13,7 +20,7 @@ const { articles, feedAfter } = defineProps<{
     <template v-for="(article, index) in articles" :key="article.id">
       <ArticleCard :post="article" />
       <AdsFeed
-        v-if="feedAfter !== undefined && index === feedAfter && articles.length > feedAfter"
+        v-if="showFeed(index)"
         placement="feedArticles"
       />
     </template>

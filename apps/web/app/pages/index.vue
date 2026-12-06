@@ -87,7 +87,7 @@ useApplyPageSeo(computed(() => ({
   <template v-else>
     <SectionHero />
     <SectionNewsletter />
-    <LazyRecipeList :list="recipes" :show-details="true" :feed-after="3" />
+    <LazyRecipeList :list="recipes" :show-details="true" :feed-every="3" />
     <LazySectionRecentArticles :articles="articles" />
   </template>
 </template>
