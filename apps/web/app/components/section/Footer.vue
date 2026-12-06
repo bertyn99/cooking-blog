@@ -4,98 +4,77 @@ const { mode, adsConfigured, openConsentBanner } = useAdConsent();
 // The local banner is the consent surface; in `google-cmp` mode Google's own
 // message holds the settings entry, and with no ad client there is no choice
 // to manage.
-const showConsentSettings = computed(
-  () => mode.value === "local" && adsConfigured.value,
-);
+const showConsentSettings = computed(() => mode.value === "local" && adsConfigured.value);
+
+const year = new Date().getFullYear();
 
 const links = [
-  {
-    id: 1,
-    name: "Accueil",
-    url: "/",
-    current: true,
-  },
-  {
-    id: 1,
-    name: "Blog",
-    url: "/blog",
-    current: true,
-  },
-  {
-    id: 2,
-    name: "Recette",
-    url: "/recette",
-    current: true,
-  },
-  {
-    id: 3,
-    name: "Bases de la Cuisine",
-    url: "/techniques-culinaires",
-    current: true,
-  },
-  {
-    id: 4,
-    name: "Guide des ustensiles",
-    url: "/techniques-culinaires/guide-des-ustensiles",
-    current: false,
-  },
-  { id: 2, name: "A propos", url: "/a-propos", current: false },
+  { name: "Accueil", url: "/" },
+  { name: "Blog", url: "/blog" },
+  { name: "Recettes", url: "/recette" },
+  { name: "Bases de la Cuisine", url: "/techniques-culinaires" },
+  { name: "Guide des ustensiles", url: "/techniques-culinaires/guide-des-ustensiles" },
+  { name: "À propos", url: "/a-propos" },
+];
+
+const socials = [
+  { name: "Instagram", icon: "uil:instagram", url: "https://www.instagram.com/journalducuistot" },
+  { name: "Flux RSS", icon: "ic:sharp-rss-feed", url: "/rss.xml" },
+  { name: "Pinterest", icon: "ph:pinterest-logo-bold", url: "https://www.pinterest.com/journalducuistot/" },
 ];
 </script>
 
 <template>
-  <footer
-    class="py-2 px-1 md:px-4lg:px-8 m-0 w-full leading-6 align-top border-0 print:hidden border-solid border-stone-200 text-stone-500"
-    style="outline: 0px; background-position: 0px center"
-  >
+  <footer class="print:hidden mt-12 border-t border-stone-200 px-4 pb-10 pt-8 md:px-8">
     <div
-      class="w-full max-w-7xl mx-auto flex flex-wrap justify-around items-center"
+      class="mx-auto flex max-w-7xl flex-col items-center gap-7 text-center md:flex-row md:items-center md:justify-between md:gap-8 md:text-left"
     >
-      <div class="flex flex-col items-center gap-1 sm:flex-row sm:gap-2">
-        <span>© {{ new Date().getFullYear() }} JournalDuCuistot, Tous droit reservée</span>
+      <!-- Nav — DOM-first for crawlers; visually first on mobile, centered on desktop -->
+      <nav aria-label="Pied de page" class="order-2 md:order-none">
+        <ul
+          class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-600"
+        >
+          <li v-for="link in links" :key="link.url">
+            <NuxtLink
+              :to="link.url"
+              class="transition-colors duration-200 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+            >
+              {{ link.name }}
+            </NuxtLink>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Social — icon-only, so every link carries its name -->
+      <ul class="order-1 flex items-center gap-6 md:order-3 md:gap-5">
+        <li v-for="social in socials" :key="social.name">
+          <NuxtLink
+            :to="social.url"
+            :aria-label="social.name"
+            class="block text-neutral-500 transition-colors duration-200 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+          >
+            <Icon :name="social.icon" class="size-5" />
+            <span class="sr-only">{{ social.name }}</span>
+          </NuxtLink>
+        </li>
+      </ul>
+
+      <!-- Legal: hairline-divided fine print, last on mobile, left on desktop -->
+      <div
+        class="order-3 flex flex-col items-center gap-2 border-t border-stone-200 pt-6 md:order-none md:items-start md:border-0 md:pt-0"
+      >
+        <p class="text-xs leading-5 text-stone-500">
+          © {{ year }} <span class="font-medium text-stone-700">Journal du Cuistot</span> — Tous droits réservés.
+        </p>
         <button
           v-if="showConsentSettings"
           type="button"
-          class="text-xs text-neutral-600 underline underline-offset-2 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
+          class="text-xs text-neutral-500 underline decoration-stone-300 underline-offset-4 transition-colors hover:text-black hover:decoration-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
           @click="openConsentBanner()"
         >
           Gérer les cookies
         </button>
       </div>
-
-      <ul
-        class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-center align-top border-0 text-zinc-700 font-semibold tracking-widest uppercase"
-      >
-        <li v-for="item in links" :key="item.id">
-          <NuxtLink :to="item.url">
-            {{ item.name }}
-          </NuxtLink>
-        </li>
-      </ul>
-
-      <ul class="flex w-2/3 md:w-auto justify-around">
-        <li>
-          <NuxtLink
-            to="https://www.instagram.com/journalducuistot"
-            class="text-neutral-600"
-          >
-            <Icon name="uil:instagram" />
-          </NuxtLink>
-        </li>
-        <li>
-          <NuxtLink to="/rss.xml" target="_blank" class="text-neutral-600">
-            <Icon name="ic:sharp-rss-feed" />
-          </NuxtLink>
-        </li>
-        <li>
-          <NuxtLink
-            to="https://www.pinterest.com/journalducuistot/"
-            class="text-neutral-600"
-          >
-            <Icon name="ph:pinterest-logo-bold" />
-          </NuxtLink>
-        </li>
-      </ul>
     </div>
   </footer>
 </template>
