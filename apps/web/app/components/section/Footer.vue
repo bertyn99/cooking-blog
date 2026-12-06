@@ -64,7 +64,7 @@ const links = [
       </div>
 
       <ul
-        class="flex gap-3 text-xs text-center align-top border-0 text-zinc-700 font-semibold tracking-widest uppercase"
+        class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-center align-top border-0 text-zinc-700 font-semibold tracking-widest uppercase"
       >
         <li v-for="item in links" :key="item.id">
           <NuxtLink :to="item.url">

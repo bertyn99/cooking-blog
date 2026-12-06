@@ -91,7 +91,9 @@ const searchOpen = ref(false);
         </NuxtLink>
         <div class="flex md:order-2 print:hidden">
           <button type="button" data-collapse-toggle="navbar-search" aria-controls="navbar-search" aria-expanded="false"
-            class="md:hidden text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 mr-1">
+            class="lg:hidden text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 mr-1"
+            aria-label="Rechercher une recette, un article"
+            @click="searchOpen = true">
             <svg class="w-5 h-5" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20"
               xmlns="http://www.w3.org/2000/svg">
               <path fill-rule="evenodd"
@@ -100,9 +102,12 @@ const searchOpen = ref(false);
             </svg>
             <span class="sr-only">Search</span>
           </button>
+          <!-- Pill only from lg: below that the row (logo + menu) would wrap
+               past the fixed h-24 and overlap the page. The icon button above
+               opens the same palette. -->
           <button
             type="button"
-            class="relative hidden md:flex items-center w-56 lg:w-64 p-2 pl-10 text-sm text-left text-gray-400 border border-gray-300 rounded-lg bg-gray-50 hover:bg-white hover:border-gray-400 focus:outline-none cursor-text transition-colors"
+            class="relative hidden lg:flex items-center w-56 lg:w-64 p-2 pl-10 text-sm text-left text-gray-400 border border-gray-300 rounded-lg bg-gray-50 hover:bg-white hover:border-gray-400 focus:outline-none cursor-text transition-colors"
             aria-label="Rechercher une recette, un article"
             @click="searchOpen = true"
           >
