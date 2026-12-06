@@ -97,3 +97,21 @@ h3 {
   display: none;
 }
 
+/*
+ * Filter disclosure (components/Filter.vue).
+ *
+ * Below lg the categories + apply button live in a UCollapsible closed by
+ * default. On desktop the panel must be open without depending on JS, so the
+ * media query below force-renders the content: `hidden="until-found"` hides
+ * through `content-visibility`, not display, so an author rule overrides it.
+ * This also keeps the desktop panel visible regardless of the JS state.
+ */
+@media (min-width: 64rem) {
+  .filter-collapsible [data-slot="content"] {
+    display: block !important;
+    content-visibility: visible !important;
+    height: auto !important;
+  }
+}
+
+
