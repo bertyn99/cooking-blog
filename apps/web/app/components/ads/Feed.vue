@@ -60,7 +60,7 @@ const { ins, status } = useAdSlot({
             // self-start: don't stretch to the row height. overflow-hidden
             // clips anything that would paint past the card-sized box.
             'flex flex-col items-center self-start overflow-hidden',
-            'min-h-[280px] sm:max-h-[360px]',
+            'min-h-[280px] sm:max-h-[420px]',
           ]
         : 'w-full overflow-hidden',
       className,
@@ -81,7 +81,7 @@ const { ins, status } = useAdSlot({
     <ins
       ref="ins"
       class="adsbygoogle block w-full overflow-hidden"
-      :class="dense ? 'sm:max-h-[330px]' : ''"
+      :class="dense ? 'sm:max-h-[390px]' : ''"
       :style="dense ? 'display: block; min-height: 250px' : 'display: block'"
       :data-ad-client="String(config.adsenseClient)"
       :data-ad-slot="slotId"
