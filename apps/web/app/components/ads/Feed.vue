@@ -1,23 +1,25 @@
 <script setup lang="ts">
-const props = withDefaults(
-  defineProps<{
-    placement: "feedRecipes" | "feedArticles";
-    /** Grid cell (recipe cards) vs stacked row (article list). */
-    dense?: boolean;
-    class?: string;
-  }>(),
-  { dense: false },
-);
+const {
+  placement,
+  /** Grid cell (recipe cards) vs stacked row (article list). */
+  dense = false,
+  class: className,
+} = defineProps<{
+  placement: "feedRecipes" | "feedArticles";
+  /** Grid cell (recipe cards) vs stacked row (article list). */
+  dense?: boolean;
+  class?: string;
+}>();
 
 const { public: config } = useRuntimeConfig();
 const { consented } = useAdConsent();
 
 const slotId = computed(() => {
-  const raw = config.adsenseSlots?.[props.placement];
+  const raw = config.adsenseSlots?.[placement];
   return raw ? String(raw) : "";
 });
 const layoutKey = computed(() => {
-  const raw = config.adsenseLayoutKeys?.[props.placement];
+  const raw = config.adsenseLayoutKeys?.[placement];
   return raw ? String(raw) : "";
 });
 // In-feed units are `fluid` and require the layout key AdSense generates with
@@ -32,45 +34,43 @@ const enabled = computed(
     && consented.value,
 );
 
-const ins = ref<HTMLElement | null>(null);
-let pushed = false;
-
-const script = useScriptGoogleAdsense({
+// Fluid in-feed units are hard-rejected below 250px of layout width. The cell
+// stays a single grid column by default; when the measured cell is narrower
+// than 250px (4-column recipe grid on desktop), `widened` flips and the slot
+// spans 2 columns so its own minimum is honored. The composable guards the
+// push and retries on resize either way.
+const { ins, status, widened } = useAdSlot({
   client: String(config.adsenseClient),
-  scriptOptions: {
-    trigger: useScriptTriggerConsent({ consent: consented }),
-  },
-});
-
-function pushAd() {
-  if (pushed || !import.meta.client || !ins.value) return;
-  pushed = true;
-  window.adsbygoogle = window.adsbygoogle || [];
-  window.adsbygoogle.push({});
-}
-
-onMounted(() => {
-  if (!enabled.value) return;
-  if (script.status.value === "loaded") pushAd();
-  else script.onLoaded(pushAd);
-});
-
-watch(enabled, (ready) => {
-  if (ready) script.onLoaded(pushAd);
+  consented,
+  minWidth: isInFeed.value ? 250 : 0,
+  widen: dense,
 });
 </script>
 
 <template>
   <aside
     v-if="enabled"
+    v-show="status !== 'collapsed'"
     class="ad-slot print:hidden"
-    :class="[dense ? 'col-span-1 flex flex-col' : 'w-full', $props.class]"
+    :class="[
+      dense
+        ? [widened ? 'sm:col-span-2' : 'col-span-1', 'flex flex-col']
+        : 'w-full',
+      className,
+    ]"
   >
     <p
       class="mb-2 text-center text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400"
     >
       Publicité
     </p>
+    <!-- Fixed min-height reserves the space before the creative iframe lands
+         (CLS) and — deliberately — makes the fluid creative fill it, so the
+         recipe in-feed unit takes the same vertical card shape as the recipe
+         cards around it. The blog list unit is horizontal on purpose: it is
+         a DIFFERENT AdSense slot (feedArticles vs feedRecipes, own layout
+         key) rendered full-width. The composable collapses the whole aside
+         when the slot ends unfilled. -->
     <ins
       ref="ins"
       class="adsbygoogle block w-full"

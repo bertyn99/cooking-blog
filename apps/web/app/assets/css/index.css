@@ -80,39 +80,6 @@ h3 {
   @apply overflow-x-auto bg-neutral-100 p-4 text-xs text-neutral-700;
 }
 
-/* AdSense marks a slot `data-ad-status="unfilled"` when no ad came back
-   (not yet approved, ad blocker, no fill). Collapse the whole block so the
-   reserved height does not leave a blank hole in the recipe grid or the
-   article list now that units repeat through the page. */
-.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
-  display: none;
-}
-
-/* Current AdSense builds do not always set `data-ad-status`: a request that
-   ends without a creative keeps `data-adsbygoogle-status="done"` and enqueues
-   nothing inside the <ins>. Collapse those too, otherwise the reserved 250px
-   cell sat blank in the recipe grid.
-   IMPORTANT: this must NOT apply instantly. AdSense sets
-   `data-adsbygoogle-status="done"` at push time, while the <ins> is still
-   empty — the creative iframe lands asynchronously AFTER AdSense measures the
-   container. A synchronous `display: none` here gives the fluid unit a width
-   of 0 and the push fails with "Fluid responsive ads must be at least 250px
-   wide: availableWidth=0". So the collapse is applied through a delayed
-   animation: while the selector matches the slot keeps its layout (AdSense
-   can measure and fill it), and the display flip only lands if the <ins> is
-   still empty N seconds later. A creative that arrives in the meantime adds a
-   child to the <ins>, the :not() stops matching and the animation is
-   cancelled. */
-.ad-slot:has(ins.adsbygoogle[data-adsbygoogle-status="done"]):not(:has(ins *)) {
-  animation: ad-collapse 0s 12s forwards;
-}
-
-@keyframes ad-collapse {
-  to {
-    display: none;
-  }
-}
-
 /*
  * Filter disclosure (components/Filter.vue).
  *
