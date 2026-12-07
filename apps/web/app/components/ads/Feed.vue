@@ -34,15 +34,16 @@ const enabled = computed(
     && consented.value,
 );
 
-// Fluid in-feed units need ≥250px of layout width. The recipe slot always
-// occupies one grid column (same as a recipe card) and is capped at 260px —
-// never col-span-2. The composable still refuses to push below 250px and
-// retries on resize; it must not widen the cell.
-const { ins, status } = useAdSlot({
+// Fluid in-feed units need ≥250px. The recipe slot is one grid column, same
+// width as a recipe card (no 260px cap — that made desktop cells ~200px and
+// AdSense never pushed). If the measured cell is actually under 250px
+// (4-col next to the filter), it spans 2 columns. Overflow is clipped so a
+// filled creative cannot paint over neighbouring cards.
+const { ins, status, widened } = useAdSlot({
   client: String(config.adsenseClient),
   consented,
   minWidth: isInFeed.value ? 250 : 0,
-  widen: false,
+  widen: dense,
 });
 </script>
 
@@ -54,12 +55,10 @@ const { ins, status } = useAdSlot({
     :class="[
       dense
         ? [
-            'col-span-1 w-full max-w-[260px]',
-            // self-start: don't stretch to the row height — the placeholder
-            // (and the filled creative) must stay a card-sized block.
-            'flex flex-col items-center self-start min-h-[280px]',
+            widened ? 'sm:col-span-2' : 'col-span-1',
+            'flex w-full flex-col self-start overflow-hidden min-h-[280px]',
           ]
-        : 'w-full',
+        : 'w-full overflow-hidden',
       className,
     ]"
   >
@@ -77,8 +76,7 @@ const { ins, status } = useAdSlot({
          when the slot ends unfilled. -->
     <ins
       ref="ins"
-      class="adsbygoogle block w-full"
-      :class="dense ? 'sm:max-w-[260px]' : ''"
+      class="adsbygoogle block w-full overflow-hidden"
       :style="dense ? 'display: block; min-height: 250px' : 'display: block'"
       :data-ad-client="String(config.adsenseClient)"
       :data-ad-slot="slotId"
