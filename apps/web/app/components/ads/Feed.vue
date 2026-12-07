@@ -34,16 +34,15 @@ const enabled = computed(
     && consented.value,
 );
 
-// Fluid in-feed units need ≥250px. The recipe slot is one grid column, same
-// width as a recipe card (no 260px cap — that made desktop cells ~200px and
-// AdSense never pushed). If the measured cell is actually under 250px
-// (4-col next to the filter), it spans 2 columns. Overflow is clipped so a
-// filled creative cannot paint over neighbouring cards.
-const { ins, status, widened } = useAdSlot({
+// Fluid in-feed units need ≥250px. The auto-fill recipe grid guarantees every
+// column ≥250px, so the slot always fits ONE cell — it never spans 2 columns.
+// If a cell still measures under 250px (edge layouts), the unit is not pushed
+// and collapses in production instead of widening.
+const { ins, status } = useAdSlot({
   client: String(config.adsenseClient),
   consented,
   minWidth: isInFeed.value ? 250 : 0,
-  widen: dense,
+  widen: false,
 });
 </script>
 
@@ -55,8 +54,13 @@ const { ins, status, widened } = useAdSlot({
     :class="[
       dense
         ? [
-            widened ? 'sm:col-span-2' : 'col-span-1',
-            'flex w-full flex-col self-start overflow-hidden min-h-[280px]',
+            // Exactly one card cell: the auto-fill grid guarantees every
+            // column ≥250px, so the fluid unit fits without spanning more.
+            'col-span-1 w-full',
+            // self-start: don't stretch to the row height. overflow-hidden
+            // clips anything that would paint past the card-sized box.
+            'flex flex-col items-center self-start overflow-hidden',
+            'min-h-[280px] sm:max-h-[360px]',
           ]
         : 'w-full overflow-hidden',
       className,
@@ -77,6 +81,7 @@ const { ins, status, widened } = useAdSlot({
     <ins
       ref="ins"
       class="adsbygoogle block w-full overflow-hidden"
+      :class="dense ? 'sm:max-h-[330px]' : ''"
       :style="dense ? 'display: block; min-height: 250px' : 'display: block'"
       :data-ad-client="String(config.adsenseClient)"
       :data-ad-slot="slotId"
