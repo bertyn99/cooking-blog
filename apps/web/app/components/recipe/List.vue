@@ -24,7 +24,7 @@ function showFeed(index: number) {
   >
     <div
       role="list"
-      class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 px-4"
+      class="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-6 px-4"
     >
       <template v-for="(recipe, index) in list" :key="recipe?.id || recipe?.title">
         <RecipeCard :recipe="recipe" :details="showDetails" />
