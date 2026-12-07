@@ -107,22 +107,23 @@ export function useAdSlot(options: {
   async function attemptPush() {
     if (pushed || !import.meta.client || !ins.value) return;
     const min = options.minWidth ?? 0;
-    if (containerWidth() < min) {
-      // Width 0 is usually "not laid out yet", not "too narrow". Wait one
-      // frame and re-measure; do NOT span extra grid columns — the recipe
-      // slot must stay 1 cell. If it is still under min (tiny column), the
-      // resize listener retries later.
-      if (containerWidth() === 0) {
-        await nextTick();
-        if (containerWidth() < min) return;
-      }
-      else if (!options.widen || widened.value) {
-        return;
-      }
-      else {
+    let width = containerWidth();
+    // Width 0 is "not laid out yet", not "too narrow" — wait one frame.
+    // Do not treat 0 as a reason to span 2 columns.
+    if (width === 0) {
+      await nextTick();
+      width = containerWidth();
+      if (width === 0) return;
+    }
+    if (width < min) {
+      if (options.widen && !widened.value) {
         widened.value = true;
         await nextTick();
-        if (containerWidth() < min) return;
+        width = containerWidth();
+      }
+      if (width < min) {
+        if (!import.meta.dev) finish("collapsed");
+        return;
       }
     }
     pushed = true;
