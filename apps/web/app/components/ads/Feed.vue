@@ -57,10 +57,10 @@ const { ins, status } = useAdSlot({
             // Exactly one card cell: the auto-fill grid guarantees every
             // column ≥250px, so the fluid unit fits without spanning more.
             'col-span-1 w-full',
-            // self-start: don't stretch to the row height. overflow-hidden
-            // clips anything that would paint past the card-sized box.
-            'flex flex-col items-center self-start overflow-hidden',
-            'min-h-[280px] sm:max-h-[420px]',
+            // Stretch to the row height like the recipe cards around it, and
+            // let the unit grow inside (flex-1 below) — no self-start, no
+            // arbitrary max-h: the box is as tall as a card.
+            'flex flex-col overflow-hidden',
           ]
         : 'w-full overflow-hidden',
       className,
@@ -80,8 +80,7 @@ const { ins, status } = useAdSlot({
          when the slot ends unfilled. -->
     <ins
       ref="ins"
-      class="adsbygoogle block w-full overflow-hidden"
-      :class="dense ? 'sm:max-h-[390px]' : ''"
+      class="adsbygoogle block w-full flex-1 overflow-hidden"
       :style="dense ? 'display: block; min-height: 250px' : 'display: block'"
       :data-ad-client="String(config.adsenseClient)"
       :data-ad-slot="slotId"

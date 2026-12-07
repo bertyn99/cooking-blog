@@ -28,7 +28,7 @@ const cover = computed(() =>
         :alt="recipe.cover?.alternativeText || recipe.title" class="w-full object-cover aspect-[3/4]"
         sizes="sm:55vw md:25vw lg:20vw" format="webp" loading="lazy" />
     </div>
-    <div class="mt-8 flex items-center gap-x-4 text-xs" v-if="details">
+    <div class="mt-8 flex items-center justify-between gap-x-6 text-xs" v-if="details">
       <span class="inline-flex items-center uppercase font-medium gap-1">
         <Icon name="ic:sharp-access-time" class="h-3 w-3 text-gray-400" />
         {{ recipe.time }}
