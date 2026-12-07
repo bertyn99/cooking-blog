@@ -48,6 +48,7 @@ export function useAdSlot(options: {
 
   let pushed = false;
   let fillTimer: ReturnType<typeof setTimeout> | undefined;
+  let pollTimer: ReturnType<typeof setInterval> | undefined;
   let observer: MutationObserver | undefined;
 
   function containerWidth() {
@@ -59,22 +60,47 @@ export function useAdSlot(options: {
     observer = undefined;
     if (fillTimer) clearTimeout(fillTimer);
     fillTimer = undefined;
+    if (pollTimer) clearInterval(pollTimer);
+    pollTimer = undefined;
     status.value = kind;
   }
 
-  function watchFill() {
+  // Read the fill outcome straight off the element: AdSense stamps
+  // `data-ad-status="filled" | "unfilled"` once the request resolves. Do NOT
+  // use child elements as a fill signal: AdSense injects a placeholder iframe
+  // host immediately on push (before it knows the fill outcome), so a
+  // child/iframe check declares the slot "filled" before the `unfilled`
+  // stamp that should collapse it ever lands. If no stamp ever arrives, the
+  // fillTimeout fallback below collapses anyway.
+  //
+  // In dev, ads can never fill (localhost) and every unit ends `unfilled` —
+  // that is expected, and the reserved "Publicité" placeholder block is
+  // exactly what gets validated at each viewport. So in dev the collapse
+  // paths are skipped: the area stays visible for inspection.
+  function check() {
     const el = ins.value;
     if (!el) return;
-    // A creative landing adds a child to the <ins>; a no-fill stamps
-    // `data-ad-status="unfilled"`. `done` alone means "request sent, still
-    // waiting" and must NOT collapse anything (see fillTimeout instead).
-    observer = new MutationObserver(() => {
-      if (el.dataset.adStatus === "unfilled") finish("collapsed");
-      else if (el.firstElementChild) finish("filled");
-    });
-    observer.observe(el, { attributes: true, childList: true });
+    if (el.dataset.adStatus === "filled") return finish("filled");
+    if (!import.meta.dev && el.dataset.adStatus === "unfilled") {
+      return finish("collapsed");
+    }
+  }
+
+  function watchFill() {
+    // AdSense can stamp `unfilled` SYNCHRONOUSLY during the push (no-fill on
+    // localhost is common), i.e. before the observer below is attached — so
+    // check immediately, then keep watching via observer AND a short poll.
+    // The observer alone misses the synchronous case; the poll alone is
+    // coarser than needed for the creative case.
+    check();
+    const el = ins.value;
+    if (!el) return;
+    observer = new MutationObserver(check);
+    observer.observe(el, { attributes: true, childList: true, subtree: true });
+    if (import.meta.dev) return;
+    pollTimer = setInterval(check, 500);
     fillTimer = setTimeout(() => {
-      if (!el.firstElementChild) finish("collapsed");
+      if (el.dataset.adStatus !== "filled") finish("collapsed");
     }, options.fillTimeout ?? 12_000);
   }
 
@@ -82,13 +108,22 @@ export function useAdSlot(options: {
     if (pushed || !import.meta.client || !ins.value) return;
     const min = options.minWidth ?? 0;
     if (containerWidth() < min) {
-      // Give the cell one chance to widen itself, then re-measure after the
-      // layout settled. If it is still too narrow (tiny viewport), fall back
-      // to the resize listener.
-      if (!options.widen || widened.value) return;
-      widened.value = true;
-      await nextTick();
-      if (containerWidth() < min) return;
+      // Width 0 is usually "not laid out yet", not "too narrow". Wait one
+      // frame and re-measure; do NOT span extra grid columns — the recipe
+      // slot must stay 1 cell. If it is still under min (tiny column), the
+      // resize listener retries later.
+      if (containerWidth() === 0) {
+        await nextTick();
+        if (containerWidth() < min) return;
+      }
+      else if (!options.widen || widened.value) {
+        return;
+      }
+      else {
+        widened.value = true;
+        await nextTick();
+        if (containerWidth() < min) return;
+      }
     }
     pushed = true;
     status.value = "pushed";
@@ -123,6 +158,7 @@ export function useAdSlot(options: {
     window.removeEventListener("resize", onResize);
     observer?.disconnect();
     if (fillTimer) clearTimeout(fillTimer);
+    if (pollTimer) clearInterval(pollTimer);
   });
 
   return { ins, status, widened };
