@@ -103,6 +103,10 @@ export default defineNuxtConfig({
         lang: 'fr', // Set the default language here
       },
       link: [{ rel: 'icon', type: 'image/webp', href: '/img/logo.webp' }],
+      meta: [
+        // Awin site verification (promotional space journalducuistot.fr)
+        { name: 'verification', content: '85dfe86d9b87dc4eaa5cb708d64b35fb' },
+      ],
     },
   },
 
